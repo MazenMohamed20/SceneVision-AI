@@ -119,17 +119,17 @@ Running it from `src/` matters: the app imports `create_model` from `model.py` i
 
 ```
 src/
-  app.py             Streamlit front end
-  model.py           EfficientNet-B0 with a six-way head
-  data_pipeline.py   transforms, ImageFolder loading, stratified 80/20 split, loaders
-  train.py           training and validation loops, best-checkpoint saving
-  evaluate.py        test metrics, classification report, confusion matrix
-  predict.py         single-image command-line prediction
-  check_gpu.py       PyTorch and CUDA diagnostics
+  app.py            Streamlit front end
+  model.py          EfficientNet-B0 with a six-way head
+  data_pipeline.py  transforms, ImageFolder, stratified split, loaders
+  train.py          training loop, saves the best checkpoint
+  evaluate.py       test metrics, report, confusion matrix
+  predict.py        single-image command line
+  check_gpu.py      PyTorch and CUDA diagnostics
 outputs/
-  classification_report.txt   accuracy, per-class report, confusion matrix from the saved run
-  confusion_matrix.png        the same matrix as a heatmap
-docs/                banner, architecture diagram, app screenshot
+  classification_report.txt  accuracy, per-class report, matrix
+  confusion_matrix.png       the same matrix as a heatmap
+docs/               banner, architecture diagram, app screenshot
 requirements.txt
 ```
 
