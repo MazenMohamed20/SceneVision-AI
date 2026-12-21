@@ -6,6 +6,8 @@ Six-class scene classifier: an EfficientNet-B0 trained with transfer learning in
 
 Upload a photo of an outdoor scene. The app classifies it into one of six classes and shows the predicted class, its confidence, the next closest class, and the full probability distribution as a bar chart. `predict.py` does the same thing from the command line.
 
+![The app before an image is uploaded](docs/app-empty.png)
+
 ## The six classes
 
 `buildings`, `forest`, `glacier`, `mountain`, `sea`, `street`.
