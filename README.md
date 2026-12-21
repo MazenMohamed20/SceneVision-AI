@@ -15,7 +15,7 @@ Upload a photo of an outdoor scene. The app classifies it into one of six classe
 Everything below is what `src/model.py`, `src/data_pipeline.py` and `src/train.py` do.
 
 - **Backbone:** `torchvision` EfficientNet-B0 with ImageNet weights.
-- **Head:** the pretrained features are frozen (`requires_grad = False` on `model.features`) and the original classifier is replaced with a `Linear(1280, 6)`, so training updates the new head only. Roughly 7.7k of the 4.0M parameters are trainable.
+- **Head:** the pretrained features are frozen (`requires_grad = False` on `model.features`) and the original classifier is replaced with a `Linear(1280, 6)`. Only that head trains: 7,686 parameters (1,280 x 6 weights plus 6 biases), while the rest of the network stays frozen.
 - **Input:** 224x224 RGB with ImageNet normalisation. Training adds `RandomHorizontalFlip(0.5)` and `RandomRotation(10)`; validation, test and inference use resize and normalise only.
 - **Split:** the training folder is split 80/20, stratified by class, `random_state=42`. The test folder is touched once, for the final evaluation.
 - **Optimiser:** Adam at lr 0.001 over the trainable parameters, cross-entropy loss, 10 epochs, batch size 32.
@@ -36,7 +36,7 @@ From `outputs/classification_report.txt`, the saved run on the 3,000-image test 
 
 **Test accuracy 88.37%.** Macro average F1 0.8856, weighted average 0.8832.
 
-The confusion matrix is in `outputs/confusion_matrix.png`. Most of the error sits on the glacier/mountain boundary: 89 glaciers are called mountains and 57 mountains are called glaciers. Glacier is the lowest-recall class at 0.7794 and mountain the lowest-precision at 0.8040. Street loses 56 images to buildings.
+The confusion matrix is in `outputs/confusion_matrix.png`. Most of the error sits on the glacier/mountain boundary: 89 glaciers are called mountains and 57 mountains are called glaciers. Glacier is the lowest-recall class at 0.7794 and mountain the lowest-precision at 0.8040. Buildings loses 56 images to street.
 
 These are the numbers the saved run in `outputs/` reports. The run is not reproduced in this repository, because the weights and the dataset are not committed: to get your own figures, train the model and run `evaluate.py`.
 
