@@ -1,3 +1,6 @@
+# A red run here means a change broke the model builder, the checkpoint
+# contract or the data pipeline. It does not measure accuracy: evaluate.py
+# reports that after training. See tests/README.md for what each test pins.
 name: tests
 
 on:
